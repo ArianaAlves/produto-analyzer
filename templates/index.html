@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Analisador de Produtos</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>🛍️ Analisador Inteligente de Produtos</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="imagem" accept="image/*" required />
+      <button type="submit">Analisar Imagem</button>
+    </form>
+
+    {% if legenda %}
+    <h2>🔎 Resultados</h2>
+    <p><strong>Legenda:</strong> {{ legenda }}</p>
+    <p><strong>Tags:</strong> {{ tags | join(', ') }}</p>
+    <p><strong>Objetos:</strong> {{ objetos | join(', ') }}</p>
+    {% endif %} {% if produtos %}
+    <h2>🛒 Produtos Sugeridos</h2>
+    <ul>
+      {% for p in produtos %}
+      <li>
+        <strong>{{ p.nome }}</strong><br />
+        Preço: {{ p.preco }}<br />
+        Loja: {{ p.loja }}<br />
+        <a href="{{ p.link }}" target="_blank">Ver produto</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,6 @@
+flask
+azure-cognitiveservices-vision-computervision
+msrest
+requests
+pillow
+python-dotenv
