@@ -10,8 +10,8 @@ import requests
 app = Flask(__name__)
 
 # 🔐 Azure Vision Config
-AZURE_ENDPOINT = "https://<seu-endpoint>.cognitiveservices.azure.com/"
-AZURE_KEY = "<sua-chave>"
+AZURE_ENDPOINT = os.environ.get("AZURE_ENDPOINT", "produto_analyzer")
+AZURE_KEY = os.environ.get("AZURE_KEY", "Teste@2310/2025")
 client = ComputerVisionClient(AZURE_ENDPOINT, CognitiveServicesCredentials(AZURE_KEY))
 
 # 🔍 Função de análise
